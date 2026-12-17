@@ -1,0 +1,40 @@
+name: jomatex
+
+services:
+  db:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ${DB_NAME:?Falta DB_NAME en .env}
+      MARIADB_USER: ${DB_USER:?Falta DB_USER en .env}
+      MARIADB_PASSWORD: ${DB_PASSWORD:?Falta DB_PASSWORD en .env}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Falta DB_ROOT_PASSWORD en .env}
+      TZ: America/Lima
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      start_period: 40s
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  drupal:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: jomatex-drupal:local
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${DRUPAL_PORT:-8080}:80"
+    environment:
+      TZ: America/Lima
+    volumes:
+      - drupal_sites:/opt/drupal/web/sites
+
+volumes:
+  db_data:
+  drupal_sites:
