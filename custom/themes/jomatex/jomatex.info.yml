@@ -1,0 +1,14 @@
+name: JOMATEX
+type: theme
+description: 'Tema comercial de JOMATEX con diseño adaptable.'
+core_version_requirement: ^11
+base theme: false
+libraries:
+  - jomatex/global
+regions:
+  header: Cabecera adicional
+  primary_menu: Navegación principal
+  highlighted: Mensajes
+  breadcrumb: Ruta de navegación
+  content: Contenido
+  footer: Pie de página adicional

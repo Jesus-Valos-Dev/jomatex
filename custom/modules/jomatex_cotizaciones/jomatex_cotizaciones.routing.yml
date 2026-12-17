@@ -1,0 +1,40 @@
+jomatex_cotizaciones.form:
+  path: '/cotizar'
+  defaults:
+    _form: '\Drupal\jomatex_cotizaciones\Form\QuoteForm'
+    _title: 'Solicitar una cotización'
+  requirements:
+    _permission: 'access content'
+  options:
+    no_cache: TRUE
+jomatex_cotizaciones.receive:
+  path: '/jomatex/api/cotizaciones'
+  defaults:
+    _controller: '\Drupal\jomatex_cotizaciones\Controller\QuoteController::receive'
+  requirements:
+    _custom_access: '\Drupal\jomatex_cotizaciones\Controller\QuoteController::access'
+  methods: [POST]
+  options:
+    no_cache: TRUE
+jomatex_cotizaciones.admin:
+  path: '/admin/commerce/cotizaciones'
+  defaults:
+    _controller: '\Drupal\jomatex_cotizaciones\Controller\QuoteAdminController::listing'
+    _title: 'Solicitudes de cotización'
+  requirements:
+    _permission: 'administer jomatex quotes'
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+jomatex_cotizaciones.review:
+  path: '/admin/commerce/cotizaciones/{quote_id}'
+  defaults:
+    _form: '\Drupal\jomatex_cotizaciones\Form\QuoteReviewForm'
+    _title: 'Revisar solicitud'
+  requirements:
+    _permission: 'administer jomatex quotes'
+    quote_id: '\d+'
+  options:
+    _admin_route: TRUE
+    no_cache: TRUE
+

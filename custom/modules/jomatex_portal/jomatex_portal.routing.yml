@@ -1,0 +1,10 @@
+jomatex_portal.catalog:
+  path: '/jomatex/api/catalogo'
+  defaults:
+    _controller: '\Drupal\jomatex_portal\Controller\CatalogController::catalog'
+  requirements:
+    _permission: 'access content'
+  methods: [GET]
+  options:
+    no_cache: TRUE
+

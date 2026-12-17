@@ -1,0 +1,10 @@
+global:
+  css:
+    theme:
+      css/jomatex.css: {}
+  js:
+    js/tienda.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+    - core/drupalSettings

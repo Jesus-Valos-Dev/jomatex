@@ -1,0 +1,9 @@
+jomatex_comercial.cart_summary:
+  path: '/jomatex/api/mi-carrito'
+  defaults:
+    _controller: '\Drupal\jomatex_comercial\Controller\CartSummaryController::summary'
+  requirements:
+    _access: 'TRUE'
+  methods: [GET]
+  options:
+    no_cache: TRUE

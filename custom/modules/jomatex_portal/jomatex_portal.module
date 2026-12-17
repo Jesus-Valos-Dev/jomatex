@@ -1,0 +1,26 @@
+<?php
+
+/**
+ * @file
+ * Integra el chat en las paginas publicas del portal.
+ */
+
+/**
+ * Implements hook_page_attachments().
+ */
+function jomatex_portal_page_attachments(array &$attachments): void {
+  if (\Drupal::service('router.admin_context')->isAdminRoute()) {
+    return;
+  }
+  $config = \Drupal::config('jomatex_portal.settings');
+  $attachments['#cache']['tags'][] = 'config:jomatex_portal.settings';
+  if (!$config->get('enabled')) {
+    return;
+  }
+  $attachments['#attached']['library'][] = 'jomatex_portal/chat';
+  $attachments['#attached']['drupalSettings']['jomatexChat'] = [
+    'endpoint' => $config->get('webhook_url'),
+    'maxLength' => 500,
+  ];
+}
+

@@ -1,0 +1,6 @@
+form:
+  version: 1.0.0
+  css:
+    theme:
+      css/cotizaciones.css: {}
+

@@ -1,0 +1,8 @@
+jomatex_cotizaciones.settings:
+  type: config_object
+  label: 'Integracion de solicitudes JOMATEX'
+  mapping:
+    webhook_url:
+      type: string
+      label: 'URL interna del webhook de cotizaciones'
+

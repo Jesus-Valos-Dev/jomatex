@@ -1,0 +1,13 @@
+name: JOMATEX Catalogo
+type: module
+description: Catalogo navegable de JOMATEX con filtros y fichas ilustradas.
+package: JOMATEX
+core_version_requirement: ^11
+dependencies:
+  - jomatex_portal:jomatex_portal
+  - commerce:commerce_product
+  - commerce:commerce_cart
+  - commerce:commerce_checkout
+  - drupal:image
+  - drupal:options
+

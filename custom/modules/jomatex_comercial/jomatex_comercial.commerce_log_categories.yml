@@ -1,0 +1,3 @@
+jomatex_tracking:
+  label: Seguimiento JOMATEX
+  entity_type: commerce_order

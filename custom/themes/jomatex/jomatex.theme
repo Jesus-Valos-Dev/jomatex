@@ -1,0 +1,34 @@
+<?php
+use Drupal\jomatex_comercial\ShopData;
+
+function jomatex_preprocess_page(array &$variables): void {
+  $variables['jomatex_assets'] = base_path() . \Drupal::service('extension.list.theme')->getPath('jomatex');
+  $route = \Drupal::routeMatch()->getRouteName();
+  $variables['jm_is_product'] = $route === 'entity.commerce_product.canonical';
+  $variables['jm_is_checkout'] = $route === 'commerce_checkout.form';
+  $variables['jm_is_cart'] = $route === 'commerce_cart.page';
+  $variables['jm_cards'] = [];
+  if (\Drupal::moduleHandler()->moduleExists('jomatex_comercial') && \Drupal::service('path.matcher')->isFrontPage()) {
+    $variables['jm_cards'] = array_slice(ShopData::cards(), 0, 8);
+    // Precio/publicacion modificados deben verse tambien en los carruseles.
+    $variables['page']['#cache']['max-age'] = 0;
+    \Drupal::service('page_cache_kill_switch')->trigger();
+  }
+}
+
+function jomatex_preprocess_commerce_product(array &$variables): void {
+  if (!\Drupal::moduleHandler()->moduleExists('jomatex_comercial')) return;
+  $product = $variables['elements']['#commerce_product'] ?? NULL;
+  if (!$product) return;
+  $variables['jm_product_title'] = $product->label();
+  $variables['jm_images'] = ShopData::images($product);
+  $category = $product->hasField('field_jm_categoria') ? (string) $product->get('field_jm_categoria')->value : '';
+  $variables['jm_related'] = array_slice(ShopData::cards((int) $product->id(), $category), 0, 6);
+  $variables['jm_color_names'] = [];
+  foreach ($product->getVariations() as $variation) {
+    if ($variation->hasField('attribute_jm_color') && $variation->get('attribute_jm_color')->entity) {
+      $value = $variation->get('attribute_jm_color')->entity;
+      $variables['jm_color_names'][(string) $value->id()] = $value->label();
+    }
+  }
+}

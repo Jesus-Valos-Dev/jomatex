@@ -1,0 +1,11 @@
+jomatex_catalogo.list:
+  path: '/catalogo'
+  defaults:
+    _controller: '\Drupal\jomatex_catalogo\Controller\ShopController::listing'
+    _title: 'Catálogo'
+  requirements:
+    _permission: 'access content'
+  methods: [GET]
+  options:
+    no_cache: TRUE
+

@@ -1,0 +1,3 @@
+enabled: true
+webhook_url: 'http://localhost:5678/webhook/jomatex-chat-portal'
+

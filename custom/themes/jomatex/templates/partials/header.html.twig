@@ -1,0 +1,13 @@
+<div class="jm-topline"><div class="jm-container"><span>De Puno, para acompañarte.</span><a href="{{ base_path }}cotizar">¿Compras por volumen? Cotiza aquí <span aria-hidden="true">↗</span></a></div></div>
+<header class="jm-header">
+  <div class="jm-container jm-header-inner">
+    <a class="jm-brand" href="{{ front_page }}" aria-label="JOMATEX Inicio">
+      <svg class="jm-brand-symbol" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 38 20 20 38 2 20Z M20 11 29 20 20 29 11 20Z M20 2V11 M38 20H29 M20 38V29 M2 20H11" fill="none" stroke="currentColor" stroke-width="2"/></svg><span><strong>JOMATEX</strong><small>Textiles de nuestra tierra</small></span>
+    </a>
+    <form class="jm-header-search" method="get" action="{{ base_path }}catalogo" role="search"><label class="visually-hidden" for="jm-header-query">Buscar productos</label><input id="jm-header-query" type="search" name="q" maxlength="80" placeholder="Encuentra tu próxima pieza…"><button type="submit" aria-label="Buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button></form>
+    <div class="jm-header-actions"><a class="jm-contact-link" href="{{ base_path }}contacto">Hablemos</a><a class="jm-cart-toggle" href="{{ base_path }}cart" data-jm-cart-open aria-label="Ver carrito"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14l1 14H4L5 7Zm3 0V5a4 4 0 0 1 8 0v2"/></svg><span class="jm-cart-label">Mi carrito</span><span class="jm-cart-count" data-jm-cart-count aria-hidden="true">·</span></a><button class="jm-menu-toggle" type="button" aria-expanded="false" aria-controls="jm-main-nav" aria-label="Abrir menú"><span></span><span></span><span></span></button></div>
+  </div>
+  <div class="jm-nav-bar"><div class="jm-container"><nav class="jm-nav" id="jm-main-nav" aria-label="Navegación principal">{{ page.primary_menu }}</nav><span class="jm-nav-caption">Origen · Textura · Identidad</span></div></div>
+  {{ page.header }}
+</header>
+<dialog class="jm-cart-drawer" id="jm-cart-drawer" data-summary-url="{{ path('jomatex_comercial.cart_summary') }}" aria-labelledby="jm-cart-drawer-title"><div class="jm-drawer-head"><h2 id="jm-cart-drawer-title">Tu selección</h2><button type="button" data-jm-cart-close aria-label="Cerrar carrito">×</button></div><div data-jm-cart-content role="status"><p>Consultando tu carrito…</p></div><a class="jm-button" href="{{ base_path }}cart">Revisar carrito y continuar <span aria-hidden="true">↗</span></a><p class="jm-fine">Modifica cantidades y revisa el total antes de confirmar tu pedido.</p></dialog>

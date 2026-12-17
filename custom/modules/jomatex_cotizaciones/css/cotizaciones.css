@@ -1,0 +1,12 @@
+.jm-content form.jm-quote-form { max-width:760px; margin-inline:auto; padding:26px 30px; background:#fffdf9; border:1px solid #dfd5c7; }
+.jm-quote-intro { padding-bottom:8px; border-bottom:1px solid #e4ded4; margin-bottom:25px; }
+.jm-quote-intro p:first-child { font:normal 25px/1.4 Georgia,serif; color:#322b26; }
+.jm-quote-intro p:last-child { font-size:12px; }
+.jm-quote-form input:not([type=checkbox]):not([type=submit]):not([type=hidden]), .jm-quote-form select, .jm-quote-form textarea { width:100%; border-radius:3px; }
+.jm-quote-form input[type=number] { max-width:180px!important; }
+.jm-quote-form .form-item { margin-bottom:20px; }
+.jm-quote-form .form-type-checkbox label { display:inline; font-weight:400; }
+.jm-quote-form .description { margin-top:7px; line-height:1.5; }
+.jm-quote-form .jm-quote-hp { position:absolute!important; left:-10000px!important; width:1px!important; height:1px!important; overflow:hidden!important; }
+.jm-quote-form .form-actions { margin-bottom:20px; }
+@media(max-width:600px) { .jm-content form.jm-quote-form { padding:22px 18px; } .jm-quote-form input, .jm-quote-form select, .jm-quote-form textarea { font-size:16px; } }

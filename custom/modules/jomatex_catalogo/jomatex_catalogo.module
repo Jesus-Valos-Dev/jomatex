@@ -1,0 +1,43 @@
+<?php
+
+use Drupal\Core\Entity\Display\EntityViewDisplayInterface;
+use Drupal\Core\Url;
+use Drupal\node\NodeInterface;
+
+/**
+ * Implements hook_theme().
+ */
+function jomatex_catalogo_theme($existing, $type, $theme, $path): array {
+  return [
+    'jomatex_catalogo' => [
+      'variables' => ['products' => [], 'filters' => [], 'categories' => [], 'total' => 0, 'action' => '', 'cart_url' => '', 'truncated' => FALSE],
+      'template' => 'jomatex-catalogo',
+    ],
+  ];
+}
+
+/**
+ * Implements hook_page_attachments().
+ */
+function jomatex_catalogo_page_attachments(array &$attachments): void {
+  if (!\Drupal::service('router.admin_context')->isAdminRoute()) {
+    $attachments['#attached']['library'][] = 'jomatex_catalogo/catalogo';
+  }
+}
+
+/**
+ * Implements hook_node_view().
+ */
+function jomatex_catalogo_node_view(array &$build, NodeInterface $node, EntityViewDisplayInterface $display, $view_mode): void {
+  $ids = \Drupal::state()->get('jomatex.portal.nodes', []);
+  if ($view_mode === 'full' && (int) $node->id() === (int) ($ids['colecciones'] ?? 0)) {
+    $build['jomatex_catalogo_link'] = [
+      '#type' => 'link',
+      '#title' => 'Explorar el catálogo y sus variantes',
+      '#url' => Url::fromRoute('jomatex_catalogo.list'),
+      '#attributes' => ['class' => ['jm-button']],
+      '#weight' => 100,
+    ];
+  }
+}
+

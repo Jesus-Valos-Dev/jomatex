@@ -1,0 +1,9 @@
+services:
+  jomatex_comercial.route_subscriber:
+    class: Drupal\jomatex_comercial\Routing\RouteSubscriber
+    tags:
+      - { name: event_subscriber }
+  jomatex_comercial.order_history:
+    class: Drupal\jomatex_comercial\EventSubscriber\OrderHistorySubscriber
+    tags:
+      - { name: event_subscriber }

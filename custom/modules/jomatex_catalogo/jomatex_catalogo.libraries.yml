@@ -1,0 +1,6 @@
+catalogo:
+  version: 1.0.0
+  css:
+    theme:
+      css/catalogo.css: {}
+

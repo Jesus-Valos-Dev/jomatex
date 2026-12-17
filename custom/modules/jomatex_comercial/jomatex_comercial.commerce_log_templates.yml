@@ -1,0 +1,4 @@
+jomatex_transition:
+  category: jomatex_tracking
+  label: Cambio de estado
+  template: '<p>Estado del pedido: <strong>{{ from_label }}</strong> → <strong>{{ to_label }}</strong>. El estado del pago se gestiona por separado.</p>'

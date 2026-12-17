@@ -1,0 +1,25 @@
+<section class="jm-shop" aria-label="Catálogo de productos">
+  <div class="jm-shop__intro">
+    <div><p class="jm-shop__eyebrow">Texturas para acompañarte</p><p>Encuentra tu pieza, elige el color y hazla parte de tu historia.</p></div>
+    <a class="jm-shop__cart" href="{{ cart_url }}">Ver carrito <span aria-hidden="true">↗</span></a>
+  </div>
+  <form class="jm-shop__filters" action="{{ action }}" method="get" role="search" aria-label="Filtrar catálogo">
+    <div class="jm-shop__search"><label for="jm-shop-q">Nombre o SKU</label><input type="search" id="jm-shop-q" name="q" value="{{ filters.q }}" maxlength="80" placeholder="Ej.: poncho"></div>
+    <div><label for="jm-shop-category">Colección</label><select id="jm-shop-category" name="categoria"><option value="">Todas</option>{% for key, label in categories %}<option value="{{ key }}"{% if filters.categoria == key %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+    <div><label for="jm-shop-order">Ordenar</label><select id="jm-shop-order" name="orden"><option value="nombre"{% if filters.orden == 'nombre' %} selected{% endif %}>Nombre</option><option value="menor"{% if filters.orden == 'menor' %} selected{% endif %}>Menor precio</option><option value="mayor"{% if filters.orden == 'mayor' %} selected{% endif %}>Mayor precio</option></select></div>
+    <button type="submit">Aplicar</button><a class="jm-shop__reset" href="{{ action }}">Limpiar</a>
+  </form>
+  <p class="jm-shop__count">{{ total }} {{ total == 1 ? 'producto' : 'productos' }}{% if filters.q %} para «{{ filters.q }}»{% endif %}</p>
+  {% if truncated %}<p>La consulta está limitada a los primeros 100 productos publicados.</p>{% endif %}
+  <div class="jm-shop__grid">
+    {% for item in products %}
+      <article class="jm-shop__card">
+        <a class="jm-shop__image" href="{{ item.url }}" aria-label="Ver {{ item.title }}">{% if item.image_url %}<img src="{{ item.image_url }}" alt="{{ item.image_alt }}" width="800" height="900" loading="lazy">{% else %}<span>Imagen pendiente</span>{% endif %}</a>
+        <div class="jm-shop__card-body"><p class="jm-shop__category">{{ item.category }}</p><h2><a href="{{ item.url }}">{{ item.title }}</a></h2><p class="jm-shop__colors">{{ item.colors }}</p><div class="jm-shop__price-row"><p><small>Desde</small> {{ item.price }}</p><a href="{{ item.url }}">Elegir opciones <span aria-hidden="true">↗</span></a></div></div>
+      </article>
+    {% else %}
+      <div class="jm-shop__empty"><h2>No encontramos coincidencias</h2><p>Prueba con otro nombre o elimina los filtros.</p><a href="{{ action }}">Ver todos los productos</a></div>
+    {% endfor %}
+  </div>
+  <p class="jm-shop__footnote">El total se confirma en el carrito. Consulta a la tienda sobre disponibilidad y entrega.</p>
+</section>

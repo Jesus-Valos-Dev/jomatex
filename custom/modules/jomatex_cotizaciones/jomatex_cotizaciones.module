@@ -1,0 +1,23 @@
+<?php
+
+use Drupal\commerce_product\Entity\ProductInterface;
+use Drupal\Core\Entity\Display\EntityViewDisplayInterface;
+use Drupal\Core\Url;
+use Drupal\jomatex_cotizaciones\QuoteCatalog;
+
+/**
+ * Implements hook_commerce_product_view().
+ */
+function jomatex_cotizaciones_commerce_product_view(array &$build, ProductInterface $product, EntityViewDisplayInterface $display, $view_mode): void {
+  foreach ($product->getVariations() as $variation) {
+    $item = QuoteCatalog::variation($variation->getSku());
+    if ($item !== NULL) {
+      $build['jomatex_cotizar'] = [
+        '#type' => 'link', '#title' => 'Solicitar cotización de este producto',
+        '#url' => Url::fromRoute('jomatex_cotizaciones.form', [], ['query' => ['sku' => $item['sku']]]),
+        '#attributes' => ['class' => ['jm-text-link']], '#weight' => 50,
+      ];
+      break;
+    }
+  }
+}

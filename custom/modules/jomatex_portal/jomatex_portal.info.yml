@@ -1,0 +1,8 @@
+name: JOMATEX Portal
+type: module
+description: Chat comercial y lectura del catalogo publico para JOMATEX.
+package: JOMATEX
+core_version_requirement: ^11
+dependencies:
+  - commerce:commerce_product
+

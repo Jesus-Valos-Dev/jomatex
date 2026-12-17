@@ -1,0 +1,10 @@
+<?php
+use Drupal\Core\Entity\EntityInterface;
+use Drupal\Core\Entity\Display\EntityViewDisplayInterface;
+
+/** Las fichas incluyen precios y productos relacionados que deben estar al dia. */
+function jomatex_comercial_entity_view_alter(array &$build, EntityInterface $entity, EntityViewDisplayInterface $display): void {
+  if ($entity->getEntityTypeId() === 'commerce_product') {
+    $build['#cache']['max-age'] = 0;
+  }
+}

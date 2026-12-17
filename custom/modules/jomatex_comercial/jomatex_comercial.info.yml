@@ -1,0 +1,11 @@
+name: JOMATEX Comercial
+type: module
+description: Experiencia comercial, carrito y seguimiento interno de pedidos.
+package: JOMATEX
+core_version_requirement: ^11
+dependencies:
+  - commerce:commerce_cart
+  - commerce:commerce_checkout
+  - commerce:commerce_payment
+  - jomatex_catalogo:jomatex_catalogo
+  - commerce:commerce_log

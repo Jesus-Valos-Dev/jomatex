@@ -1,0 +1,9 @@
+name: JOMATEX Cotizaciones
+type: module
+description: Solicitudes de cotizacion mediante un formulario, n8n y registro privado.
+package: JOMATEX
+core_version_requirement: ^11
+dependencies:
+  - jomatex_catalogo:jomatex_catalogo
+  - commerce:commerce_product
+

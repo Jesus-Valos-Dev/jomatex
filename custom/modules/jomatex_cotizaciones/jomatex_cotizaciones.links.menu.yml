@@ -1,0 +1,7 @@
+jomatex_cotizaciones.admin:
+  title: 'Cotizaciones'
+  description: 'Solicitudes recibidas desde el canal comercial.'
+  route_name: jomatex_cotizaciones.admin
+  parent: commerce.admin_commerce
+  weight: 25
+

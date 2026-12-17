@@ -1,0 +1,38 @@
+jomatex_pedidos:
+  id: jomatex_pedidos
+  group: commerce_order
+  label: 'JOMATEX: recepción y entrega'
+  states:
+    draft:
+      label: Carrito
+    received:
+      label: Recibido
+    processing:
+      label: En preparación
+    shipped:
+      label: Enviado
+    completed:
+      label: Completado
+    canceled:
+      label: Cancelado
+  transitions:
+    place:
+      label: Confirmar pedido
+      from: [draft]
+      to: received
+    prepare:
+      label: Iniciar preparación
+      from: [received]
+      to: processing
+    ship:
+      label: Registrar envío
+      from: [processing]
+      to: shipped
+    fulfill:
+      label: Confirmar entrega y completar
+      from: [shipped]
+      to: completed
+    cancel:
+      label: Cancelar pedido
+      from: [draft, received, processing, shipped]
+      to: canceled

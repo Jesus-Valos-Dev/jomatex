@@ -1,0 +1,11 @@
+jomatex_portal.settings:
+  type: config_object
+  label: 'Chat comercial JOMATEX'
+  mapping:
+    enabled:
+      type: boolean
+      label: 'Chat activado'
+    webhook_url:
+      type: string
+      label: 'URL publica del webhook de n8n'
+
