@@ -1,0 +1,186 @@
+{
+  "version": 1,
+  "currency": "PEN",
+  "products": [
+    {
+      "key": "chal",
+      "title": "Chal de demostración",
+      "category": "prendas",
+      "price": "89.00",
+      "image": "chal.png",
+      "colors": [
+        "Natural",
+        "Marrón"
+      ],
+      "skus": [
+        "DEMO-CHAL-001",
+        "DEMO-CHAL-002"
+      ]
+    },
+    {
+      "key": "poncho",
+      "title": "Poncho Altiplano",
+      "category": "prendas",
+      "price": "169.00",
+      "image": "poncho.png",
+      "colors": [
+        "Natural",
+        "Marrón"
+      ],
+      "skus": [
+        "DEMO-PONCHO-NAT",
+        "DEMO-PONCHO-MAR"
+      ]
+    },
+    {
+      "key": "ruana",
+      "title": "Ruana Titicaca",
+      "category": "prendas",
+      "price": "149.00",
+      "image": "ruana.png",
+      "colors": [
+        "Gris",
+        "Terracota"
+      ],
+      "skus": [
+        "DEMO-RUANA-GRI",
+        "DEMO-RUANA-TER"
+      ]
+    },
+    {
+      "key": "chaleco",
+      "title": "Chaleco Andino",
+      "category": "prendas",
+      "price": "139.00",
+      "image": "chaleco.png",
+      "colors": [
+        "Marrón",
+        "Gris"
+      ],
+      "skus": [
+        "DEMO-CHALECO-MAR",
+        "DEMO-CHALECO-GRI"
+      ]
+    },
+    {
+      "key": "bufanda",
+      "title": "Bufanda Qhapaq",
+      "category": "accesorios",
+      "price": "59.00",
+      "image": "bufanda.png",
+      "colors": [
+        "Terracota",
+        "Natural"
+      ],
+      "skus": [
+        "DEMO-BUFANDA-TER",
+        "DEMO-BUFANDA-NAT"
+      ]
+    },
+    {
+      "key": "gorro",
+      "title": "Gorro Chullo",
+      "category": "accesorios",
+      "price": "45.00",
+      "image": "gorro.png",
+      "colors": [
+        "Gris",
+        "Azul"
+      ],
+      "skus": [
+        "DEMO-GORRO-GRI",
+        "DEMO-GORRO-AZU"
+      ]
+    },
+    {
+      "key": "guantes",
+      "title": "Guantes Nevado",
+      "category": "accesorios",
+      "price": "39.00",
+      "image": "guantes.png",
+      "colors": [
+        "Marrón",
+        "Natural"
+      ],
+      "skus": [
+        "DEMO-GUANTES-MAR",
+        "DEMO-GUANTES-NAT"
+      ]
+    },
+    {
+      "key": "cuello",
+      "title": "Cuello Suni",
+      "category": "accesorios",
+      "price": "49.00",
+      "image": "cuello.png",
+      "colors": [
+        "Azul",
+        "Terracota"
+      ],
+      "skus": [
+        "DEMO-CUELLO-AZU",
+        "DEMO-CUELLO-TER"
+      ]
+    },
+    {
+      "key": "manta",
+      "title": "Manta Lago",
+      "category": "hogar",
+      "price": "189.00",
+      "image": "manta.png",
+      "colors": [
+        "Natural",
+        "Gris"
+      ],
+      "skus": [
+        "DEMO-MANTA-NAT",
+        "DEMO-MANTA-GRI"
+      ]
+    },
+    {
+      "key": "cojin",
+      "title": "Funda Pukara",
+      "category": "hogar",
+      "price": "39.00",
+      "image": "cojin.png",
+      "colors": [
+        "Terracota",
+        "Marrón"
+      ],
+      "skus": [
+        "DEMO-FUNDA-TER",
+        "DEMO-FUNDA-MAR"
+      ]
+    },
+    {
+      "key": "camino",
+      "title": "Camino de mesa Andenes",
+      "category": "hogar",
+      "price": "69.00",
+      "image": "camino.png",
+      "colors": [
+        "Natural",
+        "Azul"
+      ],
+      "skus": [
+        "DEMO-CAMINO-NAT",
+        "DEMO-CAMINO-AZU"
+      ]
+    },
+    {
+      "key": "piecama",
+      "title": "Pie de cama Amanecer",
+      "category": "hogar",
+      "price": "129.00",
+      "image": "piecama.png",
+      "colors": [
+        "Marrón",
+        "Natural"
+      ],
+      "skus": [
+        "DEMO-PIECAMA-MAR",
+        "DEMO-PIECAMA-NAT"
+      ]
+    }
+  ]
+}
