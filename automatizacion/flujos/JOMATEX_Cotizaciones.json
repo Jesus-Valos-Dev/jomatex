@@ -1,0 +1,155 @@
+{
+  "name": "JOMATEX - Registro de cotizaciones",
+  "active": false,
+  "nodes": [
+    {
+      "name": "Recibir solicitud",
+      "id": "76066969-a9df-4c5d-9c63-d05bc8b2734b",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        200,
+        300
+      ],
+      "webhookId": "a608645d-cf67-489f-af61-68a60e5c3698",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "jomatex-cotizaciones",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      }
+    },
+    {
+      "name": "Preparar solicitud",
+      "id": "7681f553-4ef3-4618-807b-c4d13b390e65",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        460,
+        300
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2699e510-8e36-4371-8b6a-cd8a090bfa21",
+              "name": "request",
+              "value": "={{ (() => {\n  const body = $json.body && typeof $json.body === 'object' && !Array.isArray($json.body) ? $json.body : {};\n  const trim = value => typeof value === 'string' ? value.trim() : value;\n  return {\n    request_id: typeof body.request_id === 'string' ? body.request_id.trim().toLowerCase() : null,\n    full_name: trim(body.full_name),\n    email: typeof body.email === 'string' ? body.email.trim().toLowerCase() : null,\n    sku: trim(body.sku),\n    quantity: body.quantity,\n    note: body.note === undefined ? '' : trim(body.note),\n    consent: body.consent\n  };\n})() }}",
+              "type": "object"
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "options": {}
+      }
+    },
+    {
+      "name": "Registrar en Drupal",
+      "id": "7f172958-4afb-4b92-93e2-94965b3cd47f",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        300
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 1000,
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "method": "POST",
+        "url": "http://drupal/jomatex/api/cotizaciones",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Host",
+              "value": "localhost"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.request }}",
+        "options": {
+          "timeout": 8000,
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "responseFormat": "json",
+              "neverError": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Confirmar solicitud",
+      "id": "57595770-9137-4fc7-88dc-688e4def0c20",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        980,
+        300
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json.body || { success: false, message: 'No se pudo confirmar el registro.' } }}",
+        "options": {
+          "responseCode": "={{ Number($json.statusCode) || 502 }}"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Recibir solicitud": {
+      "main": [
+        [
+          {
+            "node": "Preparar solicitud",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar solicitud": {
+      "main": [
+        [
+          {
+            "node": "Registrar en Drupal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registrar en Drupal": {
+      "main": [
+        [
+          {
+            "node": "Confirmar solicitud",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "name": "JOMATEX - Atencion inicial",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "jomatex-chat",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "f720ad00-1f9c-467f-b3c1-b8d762bd5743",
+      "name": "Recibir mensaje",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        300,
+        300
+      ],
+      "webhookId": "f9d647be-e560-48c4-b36e-54adf1f70c9c"
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "716207ad-e97c-45fc-b0cb-f0339a092f07",
+              "name": "reply",
+              "value": "={{ (() => {\n  const raw = $json.body ? $json.body.message : undefined;\n  const reply = (intent, output) => ({ output, intent, catalogConnected: false });\n  const home = 'http://localhost:8080';\n  const welcome = 'Hola, soy el asistente del prototipo JOMATEX. Puedo orientarte sobre:\\n1. Productos y colecciones\\n2. Cómo realizar una compra\\n3. Pago de demostración\\n4. Contacto\\nEscribe el número o tu pregunta.';\n  if (raw === undefined || raw === null || raw === '') return reply('saludo', welcome);\n  if (typeof raw !== 'string') return reply('entrada_invalida', 'Envía tu consulta como texto en el campo message.');\n  if (raw.length > 500) return reply('entrada_invalida', 'Escribe una consulta de hasta 500 caracteres.');\n  const q = raw.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase().trim();\n  if (!q) return reply('saludo', welcome);\n  if (/estado.*pedido|mi pedido|seguimiento|numero de pedido/.test(q)) {\n    return reply('estado_pedido', 'Este primer flujo no consulta pedidos personales. La consulta del estado de un pedido requiere atención del responsable de la tienda. Puedes revisar los canales de contacto aquí: ' + home + '/contacto');\n  }\n  if (/cotiz|al por mayor|por volumen/.test(q)) {\n    return reply('cotizacion', 'Para solicitar una cotización se necesita indicar producto, cantidad y un medio de contacto. En esta primera versión todavía no se registra la solicitud automáticamente. Consulta los canales de contacto: ' + home + '/contacto');\n  }\n  if (/envio|entrega|delivery|reparto|flete/.test(q)) {\n    return reply('envios', 'En el prototipo no se han configurado plazos ni tarifas para entregas reales. No puedo confirmar un costo o una fecha de envío. Revisa la información de contacto en ' + home + '/contacto');\n  }\n  if (q === '3' || /pago|pagar|cobro|tarjeta|transfer|yape|plin/.test(q)) {\n    return reply('pago', 'La tienda utiliza un método Manual de demostración. El pedido puede registrarse y quedar sin pagar: no se efectúa un cobro real. No realices transferencias ni pagos para esta prueba.');\n  }\n  if (q === '2' || /comprar|compra|carrito|checkout|hacer un pedido|realizar un pedido/.test(q)) {\n    return reply('compra', 'Para realizar la compra de prueba: abre un producto publicado, selecciona su variante, agrégalo al carrito, revisa la cantidad y completa los datos solicitados. Elige el método de demostración sin cobro y confirma. Carrito: ' + home + '/cart');\n  }\n  if (q === '4' || /contact|correo|telefono|direccion|ubicacion|whatsapp/.test(q)) {\n    return reply('contacto', 'Puedes consultar los canales publicados y la información de contacto de JOMATEX en ' + home + '/contacto');\n  }\n  if (/material|alpaca|algodon|fibra|cuidado|lavar/.test(q)) {\n    return reply('materiales', 'JOMATEX trabaja con textiles de alpaca y algodón. La composición y los cuidados deben verificarse para cada producto; este flujo no consulta todavía sus fichas. Revisa las colecciones en ' + home + '/colecciones');\n  }\n  if (q === '1' || /producto|catalog|coleccion|precio|cuesta|vale|stock|disponib/.test(q)) {\n    return reply('productos', 'Puedes explorar las colecciones en ' + home + '/colecciones. Este primer flujo todavía no consulta precios, variantes ni disponibilidad en tiempo real. Para la compra de prueba, utiliza la ficha del producto publicado en el portal.');\n  }\n  if (/(^|\\s)(hola|buenas|ayuda|menu)(\\s|$)/.test(q.replace(/[!?\\u00bf\\u00a1.,]/g, ' ')) || /^buenos dias/.test(q)) {\n    return reply('saludo', welcome);\n  }\n  return reply('sin_coincidencia', 'Puedo ayudarte con productos, pasos de compra, pago de demostracion y contacto. Escribe 1, 2, 3 o 4, o reformula tu consulta.');\n})() }}",
+              "type": "object"
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "options": {}
+      },
+      "id": "db049409-30c0-480d-9e15-ec7f77aa48d4",
+      "name": "Preparar respuesta",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        560,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json.reply }}",
+        "options": {}
+      },
+      "id": "e87695f1-d94c-4bac-abd1-d169d9a43d46",
+      "name": "Responder al cliente",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        820,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Recibir mensaje": {
+      "main": [
+        [
+          {
+            "node": "Preparar respuesta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar respuesta": {
+      "main": [
+        [
+          {
+            "node": "Responder al cliente",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

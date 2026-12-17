@@ -1,0 +1,68 @@
+{{ (() => {
+  const incoming = $('Recibir mensaje del portal').first().json;
+  const raw = incoming.body ? incoming.body.message : undefined;
+  const catalogConnected = Number($json.statusCode) === 200 && $json.body && Array.isArray($json.body.products);
+  const catalog = catalogConnected ? $json.body.products : [];
+  const reply = (intent, output, links = []) => ({ output, intent, catalogConnected: Boolean(catalogConnected), links });
+  const home = '';
+  const welcome = 'Hola, soy el asistente del prototipo JOMATEX. Puedo ayudarte con:\n1. Productos y colecciones\n2. Cómo realizar una compra\n3. Pago de demostración\n4. Contacto\nEscribe el número o tu pregunta.';
+  if (raw === undefined || raw === null || raw === '') return reply('saludo', welcome);
+  if (typeof raw !== 'string') return reply('entrada_invalida', 'Envía tu consulta como texto en el campo message.');
+  if (raw.length > 500) return reply('entrada_invalida', 'Escribe una consulta de hasta 500 caracteres.');
+  const q = raw.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  if (!q) return reply('saludo', welcome);
+  if (/estado.*pedido|mi pedido|seguimiento|numero de pedido/.test(q)) {
+    return reply('estado_pedido', 'El asistente no consulta pedidos personales. La consulta del estado de un pedido requiere atención del responsable de la tienda. Puedes revisar los canales de contacto aquí: ' + home + '/contacto', [{title:'Ir a Contacto',url:'/contacto'}]);
+  }
+  if (/cotiz|al por mayor|por volumen/.test(q)) {
+    return reply('cotizacion', 'Puedes registrar una solicitud con el producto, la variante, la cantidad y tu correo en el formulario de cotización. Al confirmar el registro recibirás un código. La tienda debe revisar la solicitud antes de confirmar un precio final o una entrega.', [{title:'Solicitar cotización',url:'/cotizar'}]);
+  }
+  if (/envio|entrega|delivery|reparto|flete/.test(q)) {
+    return reply('envios', 'En el prototipo no se han configurado plazos ni tarifas para entregas reales. No puedo confirmar un costo o una fecha de envío. Revisa la información de contacto en ' + home + '/contacto', [{title:'Ir a Contacto',url:'/contacto'}]);
+  }
+  if (q === '3' || /pago|pagar|cobro|tarjeta|transfer|yape|plin/.test(q)) {
+    return reply('pago', 'La tienda utiliza un método Manual de demostración. El pedido puede registrarse y quedar sin pagar: no se efectúa un cobro real. No realices transferencias ni pagos para esta prueba.');
+  }
+  if (q === '2' || /comprar|compra|carrito|checkout|hacer un pedido|realizar un pedido/.test(q)) {
+    return reply('compra', 'Para realizar la compra de prueba: abre un producto publicado, selecciona su variante, agrégalo al carrito, revisa la cantidad y completa los datos solicitados. Elige el método de demostración sin cobro y confirma. Carrito: ' + home + '/cart', [{title:'Abrir carrito',url:'/cart'}]);
+  }
+  if (q === '4' || /contact|correo|telefono|direccion|ubicacion|whatsapp/.test(q)) {
+    return reply('contacto', 'Puedes consultar los canales publicados y la información de contacto de JOMATEX en ' + home + '/contacto', [{title:'Ir a Contacto',url:'/contacto'}]);
+  }
+  if (/material|alpaca|algodon|fibra|cuidado|lavar/.test(q) && !/precio|cuesta|vale|producto|catalog/.test(q)) {
+    return reply('materiales', 'JOMATEX trabaja con textiles de alpaca y algodón. La composición y los cuidados deben verificarse para cada producto; verifica los detalles en la ficha de cada producto. Revisa las colecciones en ' + home + '/colecciones', [{title:'Ver colecciones',url:'/colecciones'}]);
+  }
+  const normalize = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const stop = ['ver','producto','productos','catalogo','coleccion','colecciones','precio','precios','cuanto','cuantos','cuesta','cuestan','vale','valen','costo','costos','tienen','tienes','hay','venden','vendes','ofrecen','mostrar','muestra','quiero','busco','buscar','comprar','por','favor','del','los','las','una','uno','unos','unas','que','de','el','la','un','y','me','su','sus','en','es','se','saber','para','cual','cuales','son','todos','todas','lista','listar','dame','este','esta','estos','estas'];
+  const terms = q.replace(/[^a-z0-9-]+/g, ' ').split(/\s+/).filter(word => word.length > 1 && !stop.includes(word)).map(word => word === 'chales' ? 'chal' : word);
+  const nameMatch = catalog.some(p => normalize(p.title).includes(q) || (p.variations || []).some(v => normalize(v.sku).includes(q)));
+  if (q === '1' || /producto|catalog|coleccion|precio|cuesta|vale|stock|disponib|existencia/.test(q) || nameMatch || /\bchales?\b|\bchal\b/.test(q)) {
+    if (/stock|disponib|existencia/.test(q)) return reply('inventario', 'Puedo mostrar productos publicados, pero no consulto cantidades de inventario ni confirmo stock. Consulta la ficha y coordina una compra real con la tienda.', [{title:'Contacto',url:'/contacto'}]);
+    if (!catalogConnected) return reply('catalogo_no_disponible', 'No pude consultar el catálogo en este momento. Inténtalo nuevamente. Puedo seguir orientándote sobre los pasos de compra y el pago de demostración.', [{title:'Colecciones',url:'/colecciones'}]);
+    if (!catalog.length) return reply('catalogo_vacio', 'No encontré productos publicados con variantes y precios visibles para visitantes. Aún puedes consultar la página de colecciones.', [{title:'Colecciones',url:'/colecciones'}]);
+    const matches = terms.length ? catalog.filter(p => {
+      const text = normalize(p.title + ' ' + (p.variations || []).map(v => v.sku + ' ' + v.title).join(' '));
+      return terms.every(term => text.includes(term));
+    }) : catalog;
+    if (!matches.length) return reply('producto_no_encontrado', 'No encontré coincidencias por nombre o SKU en el catálogo público. Escribe «Ver productos» para ver las opciones publicadas.');
+    const selected = matches.slice(0, 5);
+    const lines = selected.map(p => {
+      const variants = (p.variations || []).slice(0, 4).map(v => {
+        const number = Number(v.price && v.price.number);
+        const currency = String(v.price && v.price.currency_code || '');
+        if (!Number.isFinite(number) || !/^[A-Z]{3}$/.test(currency)) return 'Precio: revisar ficha';
+        return v.sku + ': ' + currency + ' ' + number.toFixed(2);
+      });
+      return String(p.title) + '\n' + variants.join('\n');
+    });
+    let output = 'Encontré estos productos publicados:\n\n' + lines.join('\n\n');
+    if (matches.length > 5) output += '\n\nMostrando 5 de ' + matches.length + ' coincidencias. Escribe un nombre o SKU para precisar.';
+    if ($json.body.truncated) output += '\nLa consulta está limitada a los primeros 100 productos.';
+    output += '\n\nSon precios base de catálogo del prototipo. El total se confirma en el carrito. No se verifica inventario.';
+    return reply('productos', output, selected.map(p => ({ title: 'Ver ' + p.title, url: p.url })));
+  }
+  if (/(^|\s)(hola|buenas|ayuda|menu)(\s|$)/.test(q.replace(/[!?\u00bf\u00a1.,]/g, ' ')) || /^buenos dias/.test(q)) {
+    return reply('saludo', welcome);
+  }
+  return reply('sin_coincidencia', 'Puedo ayudarte con productos, pasos de compra, pago de demostracion y contacto. Escribe 1, 2, 3 o 4, o reformula tu consulta.');
+})() }}
