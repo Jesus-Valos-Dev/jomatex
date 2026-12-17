@@ -1,0 +1,5 @@
+<article{{ attributes.addClass('jm-product-detail') }}>
+  <div class="jm-product-detail__visual">{{ product.field_jm_imagen }}<p>Ilustración referencial del prototipo. El color seleccionado identifica la variante de prueba.</p></div>
+  <div class="jm-product-detail__info"><p class="jm-shop__eyebrow">Colección de demostración</p>{{ product|without('field_jm_imagen') }}<p class="jm-product-detail__note">Compra académica sin cobro. El precio final se revisa en el carrito.</p><a class="jm-product-detail__back" href="{{ path('jomatex_catalogo.list') }}">← Volver al catálogo</a></div>
+</article>
+
