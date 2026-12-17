@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="900" viewBox="0 0 800 900">
+ <defs><linearGradient id="paper" x2="0" y2="1"><stop stop-color="#f0eadf"/><stop offset="1" stop-color="#e3dacc"/></linearGradient><pattern id="weave" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#c7b596"/><path d="M0 2H10 M2 0V10" stroke="#fff" stroke-opacity=".18" stroke-width="1"/><path d="M0 7H10 M7 0V10" stroke="#302b26" stroke-opacity=".12" stroke-width="1"/></pattern></defs>
+ <rect width="800" height="900" fill="url(#paper)"/><path d="M0 145 800 0V190L0 335Z" fill="#fff" opacity=".12"/>
+ 
+ 
+ <ellipse cx="409" cy="711" rx="224" ry="36" fill="#6c5941" opacity=".12"/>
+ <g fill="url(#weave)" stroke="#c7b596" stroke-width="3" stroke-linejoin="round"><path d="M260 202 421 178 477 672 317 700Z"/><path d="M401 178 558 203 499 676 341 655Z" opacity=".9"/><path d="M324 699 330 739 M347 695 353 735 M370 691 376 731 M393 687 399 727 M416 683 422 723 M439 679 445 719 M462 675 468 715" fill="none" stroke-width="9"/></g>
+ <path d="M49 793H751" stroke="#bdae97"/>
+ 
+ </svg>

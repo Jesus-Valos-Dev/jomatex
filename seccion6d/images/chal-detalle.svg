@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="900" viewBox="220 280 360 405">
+ <defs><linearGradient id="paper" x2="0" y2="1"><stop stop-color="#f0eadf"/><stop offset="1" stop-color="#e3dacc"/></linearGradient><pattern id="weave" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#b9aa8e"/><path d="M0 2H10 M2 0V10" stroke="#fff" stroke-opacity=".18" stroke-width="1"/><path d="M0 7H10 M7 0V10" stroke="#302b26" stroke-opacity=".12" stroke-width="1"/></pattern></defs>
+ <rect width="800" height="900" fill="url(#paper)"/><path d="M0 145 800 0V190L0 335Z" fill="#fff" opacity=".12"/>
+ 
+ 
+ <ellipse cx="409" cy="711" rx="224" ry="36" fill="#6c5941" opacity=".12"/>
+ <g fill="url(#weave)" stroke="#b9aa8e" stroke-width="3" stroke-linejoin="round"><path d="M155 262 L604 204 659 610 209 674Z"/><path d="M209 674 217 710 M229 671 237 707 M249 668 257 704 M269 665 277 701 M289 662 297 698 M309 659 317 695 M329 656 337 692 M349 653 357 689 M369 650 377 686 M389 647 397 683 M409 644 417 680 M429 641 437 677 M449 638 457 674 M469 635 477 671 M489 632 497 668 M509 629 517 665 M529 626 537 662 M549 623 557 659 M569 620 577 656 M589 617 597 653 M609 614 617 650 M629 611 637 647" fill="none" stroke-width="7"/></g>
+ <path d="M49 793H751" stroke="#bdae97"/>
+ 
+ </svg>

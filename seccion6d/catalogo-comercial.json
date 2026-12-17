@@ -1,0 +1,366 @@
+{
+  "version": 1,
+  "currency": "PEN",
+  "products": [
+    {
+      "key": "chal",
+      "title": "Chal Inti",
+      "category": "prendas",
+      "price": "89.00",
+      "image": "chal.png",
+      "colors": [
+        "Natural",
+        "Marrón"
+      ],
+      "skus": [
+        "DEMO-CHAL-001",
+        "DEMO-CHAL-002"
+      ],
+      "description": "<p>Chal Inti: una pieza de la colección Prendas de JOMATEX.</p><p>Elige entre los colores Natural y Marrón y selecciona la cantidad que deseas. Para conocer composición, medidas y cuidados, consulta a la tienda.</p>",
+      "images": [
+        {
+          "file": "chal-1.png",
+          "alt": "Chal Inti — Natural"
+        },
+        {
+          "file": "chal-2.png",
+          "alt": "Chal Inti — Marrón"
+        },
+        {
+          "file": "chal-detalle.png",
+          "alt": "Chal Inti — Detalle de la ilustración"
+        }
+      ]
+    },
+    {
+      "key": "poncho",
+      "title": "Poncho Altiplano",
+      "category": "prendas",
+      "price": "169.00",
+      "image": "poncho.png",
+      "colors": [
+        "Natural",
+        "Marrón"
+      ],
+      "skus": [
+        "DEMO-PONCHO-NAT",
+        "DEMO-PONCHO-MAR"
+      ],
+      "description": "<p>Poncho Altiplano: una pieza de la colección Prendas de JOMATEX.</p><p>Elige entre los colores Natural y Marrón y selecciona la cantidad que deseas. Para conocer composición, medidas y cuidados, consulta a la tienda.</p>",
+      "images": [
+        {
+          "file": "poncho-1.png",
+          "alt": "Poncho Altiplano — Natural"
+        },
+        {
+          "file": "poncho-2.png",
+          "alt": "Poncho Altiplano — Marrón"
+        },
+        {
+          "file": "poncho-detalle.png",
+          "alt": "Poncho Altiplano — Detalle de la ilustración"
+        }
+      ]
+    },
+    {
+      "key": "ruana",
+      "title": "Ruana Titicaca",
+      "category": "prendas",
+      "price": "149.00",
+      "image": "ruana.png",
+      "colors": [
+        "Gris",
+        "Terracota"
+      ],
+      "skus": [
+        "DEMO-RUANA-GRI",
+        "DEMO-RUANA-TER"
+      ],
+      "description": "<p>Ruana Titicaca: una pieza de la colección Prendas de JOMATEX.</p><p>Elige entre los colores Gris y Terracota y selecciona la cantidad que deseas. Para conocer composición, medidas y cuidados, consulta a la tienda.</p>",
+      "images": [
+        {
+          "file": "ruana-1.png",
+          "alt": "Ruana Titicaca — Gris"
+        },
+        {
+          "file": "ruana-2.png",
+          "alt": "Ruana Titicaca — Terracota"
+        },
+        {
+          "file": "ruana-detalle.png",
+          "alt": "Ruana Titicaca — Detalle de la ilustración"
+        }
+      ]
+    },
+    {
+      "key": "chaleco",
+      "title": "Chaleco Andino",
+      "category": "prendas",
+      "price": "139.00",
+      "image": "chaleco.png",
+      "colors": [
+        "Marrón",
+        "Gris"
+      ],
+      "skus": [
+        "DEMO-CHALECO-MAR",
+        "DEMO-CHALECO-GRI"
+      ],
+      "description": "<p>Chaleco Andino: una pieza de la colección Prendas de JOMATEX.</p><p>Elige entre los colores Marrón y Gris y selecciona la cantidad que deseas. Para conocer composición, medidas y cuidados, consulta a la tienda.</p>",
+      "images": [
+        {
+          "file": "chaleco-1.png",
+          "alt": "Chaleco Andino — Marrón"
+        },
+        {
+          "file": "chaleco-2.png",
+          "alt": "Chaleco Andino — Gris"
+        },
+        {
+          "file": "chaleco-detalle.png",
+          "alt": "Chaleco Andino — Detalle de la ilustración"
+        }
+      ]
+    },
+    {
+      "key": "bufanda",
+      "title": "Bufanda Qhapaq",
+      "category": "accesorios",
+      "price": "59.00",
+      "image": "bufanda.png",
+      "colors": [
+        "Terracota",
+        "Natural"
+      ],
+      "skus": [
+        "DEMO-BUFANDA-TER",
+        "DEMO-BUFANDA-NAT"
+      ],
+      "description": "<p>Bufanda Qhapaq: una pieza de la colección Accesorios de JOMATEX.</p><p>Elige entre los colores Terracota y Natural y selecciona la cantidad que deseas. Para conocer composición, medidas y cuidados, consulta a la tienda.</p>",
+      "images": [
+        {
+          "file": "bufanda-1.png",
+          "alt": "Bufanda Qhapaq — Terracota"
+        },
+        {
+          "file": "bufanda-2.png",
+          "alt": "Bufanda Qhapaq — Natural"
+        },
+        {
+          "file": "bufanda-detalle.png",
+          "alt": "Bufanda Qhapaq — Detalle de la ilustración"
+        }
+      ]
+    },
+    {
+      "key": "gorro",
+      "title": "Gorro Chullo",
+      "category": "accesorios",
+      "price": "45.00",
+      "image": "gorro.png",
+      "colors": [
+        "Gris",
+        "Azul"
+      ],
+      "skus": [
+        "DEMO-GORRO-GRI",
+        "DEMO-GORRO-AZU"
+      ],
+      "description": "<p>Gorro Chullo: una pieza de la colección Accesorios de JOMATEX.</p><p>Elige entre los colores Gris y Azul y selecciona la cantidad que deseas. Para conocer composición, medidas y cuidados, consulta a la tienda.</p>",
+      "images": [
+        {
+          "file": "gorro-1.png",
+          "alt": "Gorro Chullo — Gris"
+        },
+        {
+          "file": "gorro-2.png",
+          "alt": "Gorro Chullo — Azul"
+        },
+        {
+          "file": "gorro-detalle.png",
+          "alt": "Gorro Chullo — Detalle de la ilustración"
+        }
+      ]
+    },
+    {
+      "key": "guantes",
+      "title": "Guantes Nevado",
+      "category": "accesorios",
+      "price": "39.00",
+      "image": "guantes.png",
+      "colors": [
+        "Marrón",
+        "Natural"
+      ],
+      "skus": [
+        "DEMO-GUANTES-MAR",
+        "DEMO-GUANTES-NAT"
+      ],
+      "description": "<p>Guantes Nevado: una pieza de la colección Accesorios de JOMATEX.</p><p>Elige entre los colores Marrón y Natural y selecciona la cantidad que deseas. Para conocer composición, medidas y cuidados, consulta a la tienda.</p>",
+      "images": [
+        {
+          "file": "guantes-1.png",
+          "alt": "Guantes Nevado — Marrón"
+        },
+        {
+          "file": "guantes-2.png",
+          "alt": "Guantes Nevado — Natural"
+        },
+        {
+          "file": "guantes-detalle.png",
+          "alt": "Guantes Nevado — Detalle de la ilustración"
+        }
+      ]
+    },
+    {
+      "key": "cuello",
+      "title": "Cuello Suni",
+      "category": "accesorios",
+      "price": "49.00",
+      "image": "cuello.png",
+      "colors": [
+        "Azul",
+        "Terracota"
+      ],
+      "skus": [
+        "DEMO-CUELLO-AZU",
+        "DEMO-CUELLO-TER"
+      ],
+      "description": "<p>Cuello Suni: una pieza de la colección Accesorios de JOMATEX.</p><p>Elige entre los colores Azul y Terracota y selecciona la cantidad que deseas. Para conocer composición, medidas y cuidados, consulta a la tienda.</p>",
+      "images": [
+        {
+          "file": "cuello-1.png",
+          "alt": "Cuello Suni — Azul"
+        },
+        {
+          "file": "cuello-2.png",
+          "alt": "Cuello Suni — Terracota"
+        },
+        {
+          "file": "cuello-detalle.png",
+          "alt": "Cuello Suni — Detalle de la ilustración"
+        }
+      ]
+    },
+    {
+      "key": "manta",
+      "title": "Manta Lago",
+      "category": "hogar",
+      "price": "189.00",
+      "image": "manta.png",
+      "colors": [
+        "Natural",
+        "Gris"
+      ],
+      "skus": [
+        "DEMO-MANTA-NAT",
+        "DEMO-MANTA-GRI"
+      ],
+      "description": "<p>Manta Lago: una pieza de la colección Hogar de JOMATEX.</p><p>Elige entre los colores Natural y Gris y selecciona la cantidad que deseas. Para conocer composición, medidas y cuidados, consulta a la tienda.</p>",
+      "images": [
+        {
+          "file": "manta-1.png",
+          "alt": "Manta Lago — Natural"
+        },
+        {
+          "file": "manta-2.png",
+          "alt": "Manta Lago — Gris"
+        },
+        {
+          "file": "manta-detalle.png",
+          "alt": "Manta Lago — Detalle de la ilustración"
+        }
+      ]
+    },
+    {
+      "key": "cojin",
+      "title": "Funda Pukara",
+      "category": "hogar",
+      "price": "39.00",
+      "image": "cojin.png",
+      "colors": [
+        "Terracota",
+        "Marrón"
+      ],
+      "skus": [
+        "DEMO-FUNDA-TER",
+        "DEMO-FUNDA-MAR"
+      ],
+      "description": "<p>Funda Pukara: una pieza de la colección Hogar de JOMATEX.</p><p>Elige entre los colores Terracota y Marrón y selecciona la cantidad que deseas. Para conocer composición, medidas y cuidados, consulta a la tienda.</p>",
+      "images": [
+        {
+          "file": "cojin-1.png",
+          "alt": "Funda Pukara — Terracota"
+        },
+        {
+          "file": "cojin-2.png",
+          "alt": "Funda Pukara — Marrón"
+        },
+        {
+          "file": "cojin-detalle.png",
+          "alt": "Funda Pukara — Detalle de la ilustración"
+        }
+      ]
+    },
+    {
+      "key": "camino",
+      "title": "Camino de mesa Andenes",
+      "category": "hogar",
+      "price": "69.00",
+      "image": "camino.png",
+      "colors": [
+        "Natural",
+        "Azul"
+      ],
+      "skus": [
+        "DEMO-CAMINO-NAT",
+        "DEMO-CAMINO-AZU"
+      ],
+      "description": "<p>Camino de mesa Andenes: una pieza de la colección Hogar de JOMATEX.</p><p>Elige entre los colores Natural y Azul y selecciona la cantidad que deseas. Para conocer composición, medidas y cuidados, consulta a la tienda.</p>",
+      "images": [
+        {
+          "file": "camino-1.png",
+          "alt": "Camino de mesa Andenes — Natural"
+        },
+        {
+          "file": "camino-2.png",
+          "alt": "Camino de mesa Andenes — Azul"
+        },
+        {
+          "file": "camino-detalle.png",
+          "alt": "Camino de mesa Andenes — Detalle de la ilustración"
+        }
+      ]
+    },
+    {
+      "key": "piecama",
+      "title": "Pie de cama Amanecer",
+      "category": "hogar",
+      "price": "129.00",
+      "image": "piecama.png",
+      "colors": [
+        "Marrón",
+        "Natural"
+      ],
+      "skus": [
+        "DEMO-PIECAMA-MAR",
+        "DEMO-PIECAMA-NAT"
+      ],
+      "description": "<p>Pie de cama Amanecer: una pieza de la colección Hogar de JOMATEX.</p><p>Elige entre los colores Marrón y Natural y selecciona la cantidad que deseas. Para conocer composición, medidas y cuidados, consulta a la tienda.</p>",
+      "images": [
+        {
+          "file": "piecama-1.png",
+          "alt": "Pie de cama Amanecer — Marrón"
+        },
+        {
+          "file": "piecama-2.png",
+          "alt": "Pie de cama Amanecer — Natural"
+        },
+        {
+          "file": "piecama-detalle.png",
+          "alt": "Pie de cama Amanecer — Detalle de la ilustración"
+        }
+      ]
+    }
+  ]
+}

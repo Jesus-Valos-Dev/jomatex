@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="900" viewBox="0 0 800 900">
+ <defs><linearGradient id="paper" x2="0" y2="1"><stop stop-color="#f0eadf"/><stop offset="1" stop-color="#e3dacc"/></linearGradient><pattern id="weave" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#79614e"/><path d="M0 2H10 M2 0V10" stroke="#fff" stroke-opacity=".18" stroke-width="1"/><path d="M0 7H10 M7 0V10" stroke="#302b26" stroke-opacity=".12" stroke-width="1"/></pattern></defs>
+ <rect width="800" height="900" fill="url(#paper)"/><path d="M0 145 800 0V190L0 335Z" fill="#fff" opacity=".12"/>
+ 
+ 
+ <ellipse cx="409" cy="711" rx="224" ry="36" fill="#6c5941" opacity=".12"/>
+ <g fill="url(#weave)" stroke="#79614e" stroke-width="3" stroke-linejoin="round"><path d="M293 195 353 179 Q400 250 447 179 L507 195 548 346 500 374 500 690 300 690 300 374 252 346Z"/><path d="M353 179 400 305 447 179 M400 305V690" fill="none" stroke="#e6d7bd" stroke-width="12"/><circle cx="415" cy="380" r="5" fill="#ead8b8"/><circle cx="415" cy="450" r="5" fill="#ead8b8"/><circle cx="415" cy="520" r="5" fill="#ead8b8"/></g>
+ <path d="M49 793H751" stroke="#bdae97"/>
+ 
+ </svg>
